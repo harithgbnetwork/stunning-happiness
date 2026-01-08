@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web3</title>
+    <style>
+        body { background-color: lightcoral; font-family: Arial; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        h1 { color: white; font-size: 48px; }
+        button { padding: 10px 20px; font-size: 18px; margin: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Web3</h1>
+
+    <!-- Back inside the container -->
+    <button onclick="location.href='web2.html'">Back to Web2</button>
+
+    <!-- Back to outer Web1 (refresh container, clearing data) -->
+    <button onclick="sessionStorage.clear(); window.top.location.href='http://localhost:8081/index.html'">Back to Web1</button>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Template</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style1.css">
+
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .sidebar {
+            height: 100%;
+        }
+
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-content {
+            flex: 1;
+        }
+    </style>
+
+</head>
+
+
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/logo%20gb.svg" alt="Logo" class="sidebar-logo">
+        </div>
+
+        <div class="sidebar-item" data-icon="tools_icon">Tools</div>
+        <div class="sidebar-item" data-icon="wp_soft">
+            WordPress Manager by Softaculous
+        </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <input type="text" placeholder="Search Tools (/)">
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+
+        <!-- EMPTY CONTENT AREA -->
+        <div class="page-content">
+            <!-- Put your page content here -->
+        </div>
+
+    </div>
+
+</body>
+
+</html>

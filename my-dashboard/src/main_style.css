@@ -1,0 +1,171 @@
+:root {
+    --sidebar-line-width: 1px;            /* thinner separator */
+    --sidebar-line-color: #e0e0e070;
+    --sidebar-width: 160px;
+}
+
+/* ============================ */
+/* General Layout               */
+/* ============================ */
+.app {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Nunito Sans', Arial, sans-serif;
+    height: 100vh;
+}
+
+.main {
+    display: flex;
+    flex: 1;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* ============================ */
+/* Topbar                       */
+/* ============================ */
+.topbar {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    padding: 0 20px;
+    background-color: #bcbaba11;
+}
+
+.logo {
+    width: 160px;
+}
+
+/* ============================ */
+/* Sidebar                      */
+/* ============================ */
+.sidebar {
+    width: var(--sidebar-width);
+    padding: 15px;
+    position: relative;
+    background-color: #fff;
+
+    display: flex;           /* make sidebar a flex column */
+    flex-direction: column;  /* stack items vertically */
+}
+
+.sidebar::after {
+    content: '';
+    position: absolute;
+    top: 30px;
+    bottom: 30px;
+    right: 0;
+    width: var(--sidebar-line-width);
+    background-color: var(--sidebar-line-color);
+}
+
+.sidebar-item {
+    margin-bottom: 8px;
+}
+
+.sidebar-item.settings {
+    margin-top: auto;        /* pushes this item to the bottom */
+}
+
+.sidebar-title {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar-title:hover {
+    background-color: #f0f0f0;
+}
+
+.sidebar-text {
+    font-size: 14px;
+}
+
+/* ============================ */
+/* Cards Layout (FIXED)         */
+/* ============================ */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+    align-items: flex-start; /* prevents stretching */
+}
+
+/* ---------- Getting Started ---------- */
+.getting-started-card {
+    flex: 1 1 100%;      /* ALWAYS full row */
+    max-width: 100%;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    margin-bottom: 44px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.getting-started-card .card-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.getting-started-card p {
+    margin: 0;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+/* ---------- Progress Cards ---------- */
+.card {
+    flex: 1 1 220px;
+    min-width: 200px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    align-self: flex-start; /* stops height syncing */
+}
+
+.card-title {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* ============================ */
+/* Progress Bar                 */
+/* ============================ */
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background-color: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #4caf50;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: #555;
+}
+
+.progress-section {
+    margin-top: 30px;  /* space between Getting Started and Progress section */
+}
+
+.progress-label {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: -5px;  /* space between label and the cards */
+}
+

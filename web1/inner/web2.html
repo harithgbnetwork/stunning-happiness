@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web2</title>
+    <style>
+        body { background-color: lightblue; font-family: Arial; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        input, button { padding: 10px; margin: 10px; font-size: 16px; }
+        #display { margin-top: 20px; font-size: 20px; color: darkblue; }
+    </style>
+</head>
+<body>
+    <h1>Web2</h1>
+
+    <input type="text" id="textbox" placeholder="Enter words">
+    <button onclick="displayText()">Display</button>
+    <div id="display"></div>
+
+    <button onclick="location.href='web3.html'">Go to Web3</button>
+
+    <script>
+        // Load previous data from sessionStorage
+        const savedText = sessionStorage.getItem('web2Text');
+        if(savedText) {
+            document.getElementById('display').innerText = savedText;
+        }
+
+        function displayText() {
+            const text = document.getElementById('textbox').value;
+            document.getElementById('display').innerText = text;
+            sessionStorage.setItem('web2Text', text); // persist inside container
+            document.getElementById('textbox').value = '';
+        }
+    </script>
+</body>
+</html>
+
+
+
+

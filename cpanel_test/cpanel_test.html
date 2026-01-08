@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My cPanel Clone</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR (now contains My cPanel Clone) -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/logo%20gb.svg" alt="Logo" class="sidebar-logo">
+        </div>
+
+        <div class="sidebar-item" data-icon="tools_icon">Tools</div>
+        <div class="sidebar-item" data-icon="wp_soft">WordPress Manager by Softaculous</div>
+        <!--<div class="sidebar-item">Email</div>
+        <div class="sidebar-item">Domains</div>
+        <div class="sidebar-item">Files</div>
+        <div class="sidebar-item">Databases</div>
+        <div class="sidebar-item">Metrics</div>
+        <div class="sidebar-item">Security</div>-->
+    </div>
+
+    <!-- MAIN AREA (topbar + content + NEW RIGHT SIDEBAR) -->
+    <div class="main-area">
+
+        <!-- TOP BAR — now under sidebar -->
+        <div class="topbar">
+            <input type="text" placeholder="Search Tools (/)">
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+
+        <!-- CONTENT + RIGHT SIDEBAR WRAPPER -->
+        <div class="content-wrapper">
+
+            <!-- CONTENT -->
+            <div class="content">
+
+                <!-- EMAIL SECTION -->
+                <div class="topic-card">
+                    <div class="topic-title">Email</div>
+                    <div class="topic-separator"></div>
+
+                    <div class="subtopic-grid">
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/email_accounts.svg">
+                            Email Accounts</div>
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/forwarders.svg">
+                            Forwarders</div>
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/email_routing.svg">
+                            Email Routing</div>
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/mailing_lists.svg">
+                            Mailing Lists</div>
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/track_delivery.svg">
+                            Track Delivery</div>
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/email_disk_usage.svg">
+                            Email Disk Usage</div>
+                    </div>
+                </div>
+
+                <!-- FILES SECTION -->
+                <div class="topic-card">
+                    <div class="topic-title">Files</div>
+                    <div class="topic-separator"></div>
+
+                    <div class="subtopic-grid">
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/files/file_manager.svg">
+                            File Manager</div>
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/files/disk_usage.svg">
+                            Disk Usage</div>
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/files/backup.svg">
+                            Backup</div>
+                        <!--div class="subtopic-item" data-icon = >Acronis Backup</div-->
+                    </div>
+                </div>
+
+                <!-- DATABASES SECTION -->
+                <div class="topic-card">
+                    <div class="topic-title">Databases</div>
+                    <div class="topic-separator"></div>
+
+                    <div class="subtopic-grid">
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/databases/php_my_admin.svg">
+                            phpMyAdmin</div>
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/databases/mysql_databases.svg">
+                            Manage My Databases</div>
+                        <div class="subtopic-item"
+                            data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/databases/remote_mysql.svg">
+                            Remote Database Access</div>
+                    </div>
+                </div>
+
+                <!-- DOMAINS SECTION -->
+                <div class="topic-card">
+                    <div class="topic-title">Domains</div>
+                    <div class="topic-separator"></div>
+
+                    <div class="subtopic-grid">
+                        <div class="subtopic-item" data-icon="domain_pic">Domains</div>
+                        <div class="subtopic-item" data-icon="zone_edit_pic">Zone Editor</div>
+                        <div class="subtopic-item" data-icon="dyn_dns_pic">Dynamic DNS</div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-title">Metrics</div>
+                    <div class="topic-separator"></div>
+
+                    <div class="subtopic-grid">
+                        <!--div class="subtopic-item">Resource Usage</div-->
+                        <div class="subtopic-item" data-icon="metrics_edit">Metrics Editor</div>
+                        <div class="subtopic-item" data-icon="visitors">Visitors</div>
+                        <div class="subtopic-item" data-icon="bandwidth">Bandwidth</div>
+                    </div>
+                </div>
+
+                <div class="topic-card">
+                    <div class="topic-title">Security</div>
+                    <div class="topic-separator"></div>
+
+                    <div class="subtopic-grid">
+                        <div class="subtopic-item" data-icon="ssl">SSL/TLS</div>
+                        <div class="subtopic-item" data-icon="ssl_status">SSL/TLS Status</div>
+                        <div class="subtopic-item" data-icon="ssh_access">SSH Access</div>
+                        <div class="subtopic-item" data-icon="api_tokens">Manage API Tokens</div>
+                        <div class="subtopic-item" data-icon="ip_block">IP Blocker</div>
+                    </div>
+                </div>
+
+                <!--<div class="topic-card">
+                    <div class="topic-title">Preferences</div>
+                    <div class="topic-separator"></div>
+
+                    <div class="subtopic-grid">
+                        <div class="subtopic-item">Account Preferences</div>
+                        <div class="subtopic-item">Password Security</div>
+                        <div class="subtopic-item">Change Language</div>
+                        <div class="subtopic-item">Contact Information</div>
+                    </div>
+                </div>-->
+
+            </div>
+
+            <!-- NEW RIGHT SIDEBAR -->
+            <div class="right-sidebar">
+                <div class="right-box">
+                    <div class="right-box-title">General Information</div>
+
+                    <div class="info-section">
+                        <div class="info-label">Current User</div>
+                        <div class="info-value">gb_client</div>
+
+                        <div class="info-separator"></div>
+
+                        <div class="info-label">Primary Domain</div>
+                        <div class="info-value link">domain.com</div>
+                    </div>
+                </div>
+
+                <!--2nd box (RIGHT SIDE), HARDCODED-->
+
+                <div class="right-box">
+                    <div class="right-box-title">Statistics</div>
+
+                    <!-- Addon Domains -->
+                    <div class="stat-section">
+                        <div class="stat-head">Addon Domains</div>
+                        <div class="stat-value">3/5 (60%)</div>
+                        <button class="stat-button">Manage</button>
+                        <div class="stat-separator"></div>
+                    </div>
+
+                    <!-- CPU Usage -->
+                    <div class="stat-section">
+                        <div class="stat-head">CPU Usage</div>
+                        <div class="stat-value">47/100 (47%)</div>
+                        <div class="stat-separator"></div>
+                    </div>
+
+                    <!-- Disk Usage -->
+                    <div class="stat-section">
+                        <div class="stat-head">Disk Usage</div>
+                        <div class="stat-value">11.92 GB / 40 GB (29.8%)</div>
+                        <div class="stat-separator"></div>
+                    </div>
+
+                    <!-- Email Accounts -->
+                    <div class="stat-section">
+                        <div class="stat-head">Email Accounts</div>
+                        <div class="stat-value">17 / 50 (34%)</div>
+                        <div class="stat-separator"></div>
+                    </div>
+
+                    <!-- Inodes -->
+                    <div class="stat-section">
+                        <div class="stat-head">Inodes</div>
+                        <div class="stat-value">73,442 / 300,000 (24.48%)</div>
+                        <!--div class="stat-separator"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

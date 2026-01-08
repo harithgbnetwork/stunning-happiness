@@ -1,0 +1,382 @@
+/* ========================================================= */
+/* YOUR EXISTING CSS (unchanged except where necessary)      */
+/* ========================================================= */
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    zoom: 0.8;
+}
+
+/* Sidebar stays on TOP layer */
+.sidebar {
+    width: 240px;
+    background: #23313b;
+    color: white;
+    min-height: 100vh;
+    padding-top: 20px;
+    z-index: 10;
+    position: relative;
+}
+
+/* REMOVE the bottom border under My cPanel Clone */
+/*
+.sidebar-header {
+    font-size: 20px;
+    font-weight: 600;
+    padding: 0 20px 20px 20px;
+    margin-bottom: 20px;
+    border-bottom: none !important;    <-- REMOVE LINE 
+}*/
+
+/* Sidebar Logo */
+.sidebar-header {
+    padding: 20px 0; /* adjust top/bottom spacing */
+    text-align: center; /* center the logo horizontally */
+}
+
+.sidebar-logo {
+    display: block;
+    max-width: 160px; /* adjust to fit your sidebar width */
+    height: auto;     /* maintain aspect ratio */
+    margin: 0 auto;   /* center horizontally */
+}
+
+
+/* REMOVE the grey faded look from "Navigation", "Others" */
+.sidebar-title {
+    padding: 0 20px;
+    font-size: 15px;
+    margin-bottom: 10px;
+    opacity: 1 !important;            /* <-- MAKE FULL COLOR */
+    color: white !important;          /* <-- SAME AS ITEM TEXT */
+    font-weight: 300;
+    position: relative;
+    padding-left: 40px;               /* space for white circle */
+}
+
+/* Add white circle beside each sidebar title */
+.sidebar-title::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: white;
+    border: 2px solid black;
+    border-radius: 50%;
+}
+
+/* Sidebar item text (same color, same size as titles) */
+.sidebar-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: white;
+    font-size: 15px;
+    font-weight: 300;
+    position: relative;
+    padding-left: 50px;               /* space for white circle */
+}
+
+.sidebar-item::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    border: none;
+    background-color: transparent;
+}
+
+
+.sidebar-item:hover {
+    background: #2f4150;
+}
+
+
+/* Main area now includes content + NEW right sidebar */
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative; /* so right sidebar can sit inside */
+}
+
+/* Top Bar */
+.topbar {
+    background: white;
+    border-bottom: 2px solid #1c2b36;
+    padding: 10px 25px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Search box */
+.topbar input {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    width: 220px;
+}
+
+/* Circles */
+.circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #1c2b36;
+}
+
+/* ========================================================= */
+/* CONTENT SHRINKS TO AVOID RIGHT SIDEBAR                    */
+/* ========================================================= */
+
+.content {
+    flex: 1;
+    padding: 25px;
+    margin-right: 330px; /* <-- IMPORTANT: space for right sidebar */
+}
+
+/* Topic Card Layout */
+.topic-card {
+    background: white;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.topic-title {
+    font-size: 15px;
+    color: black;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    font-weight: 300;
+}
+
+.topic-separator {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+.subtopic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* exactly 3 per row */
+    column-gap: 6px;
+    row-gap: 30px;
+    margin-top: 25px;
+}
+
+
+.subtopic-item {
+    display: flex;
+    align-items: center;
+    color: navy;
+    font-size: 14px;
+    position: relative;
+    padding-left: 50px;
+    font-weight: 300;
+}
+
+
+.subtopic-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;  /* adjust to your SVG size */
+    height: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 0;   /* remove circle rounding */
+    background-color: transparent; /* remove circle background */
+    border: none; /* remove border */
+}
+
+/*Right Sidebar Images/Icons*/
+
+.sidebar-item[data-icon="tools_icon"]::before {background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/tools.svg');}
+.sidebar-item[data-icon="wp_soft"]::before {background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/wp_colored.svg');}
+
+
+
+
+/*SUBTOPIC SIDE IMAGES*/
+/*Email*/
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/email_accounts.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/email_accounts.svg'); }
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/forwarders.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/forwarders.svg'); }
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/email_routing.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/email_routing.svg'); }
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/mailing_lists.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/mailing_lists.svg'); }
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/track_delivery.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/track_delivery.svg'); }
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/email_disk_usage.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/email/email_disk_usage.svg'); }
+
+/*Files*/
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/files/file_manager.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/files/file_manager.svg'); }
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/files/disk_usage.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/files/disk_usage.svg'); }
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/files/backup.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/files/backup.svg'); }
+
+/*Databases*/
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/databases/php_my_admin.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/databases/php_my_admin.svg'); }
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/databases/mysql_databases.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/databases/mysql_databases.svg'); }
+.subtopic-item[data-icon="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/databases/remote_mysql.svg"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/databases/remote_mysql.svg'); }
+
+/*Domains*/
+.subtopic-item[data-icon="domain_pic"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/domains/dynamic_dns.svg'); }
+.subtopic-item[data-icon="zone_edit_pic"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/domains/zone_editor.svg'); }
+.subtopic-item[data-icon="dyn_dns_pic"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/domains/domains.svg'); }
+
+/*Metrics*/
+.subtopic-item[data-icon="metrics_edit"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/metrics/metrics_editor.svg'); }
+.subtopic-item[data-icon="visitors"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/metrics/visitors.svg'); }
+.subtopic-item[data-icon="bandwidth"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/metrics/bandwidth.svg'); }
+
+/*Security*/
+.subtopic-item[data-icon="ssl"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/security/ssl_tls.svg'); }
+.subtopic-item[data-icon="ssl_status"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/security/tls_status.svg'); }
+.subtopic-item[data-icon="ssh_access"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/security/ssh_access.svg'); }
+.subtopic-item[data-icon="api_tokens"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/security/api_tokens.svg'); }
+.subtopic-item[data-icon="ip_block"]::before { background-image: url('file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/security/ip_blocker.svg'); }
+
+
+
+.subtopic-item:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ========================================================= */
+/* NEW RIGHT SIDEBAR                                         */
+/* ========================================================= */
+
+.right-sidebar {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 310px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Make right boxes match the same style as center module boxes */
+.right-box {
+    background: white;
+    padding: 18px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.10);
+    cursor: default;       /* disables pointer cursor */
+    transition: none;      /* disables hover transition */
+}
+
+.right-box:hover {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.10); /* stays the same */
+    transform: none;       /* disables any transform on hover */
+    text-decoration: none; /* disables underline if somehow inherited */
+}
+
+.right-box-title {
+    font-size: 13px;        /* same as .module-title */
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* =============================== */
+/* Right Sidebar - General Info    */
+/* =============================== */
+
+.info-section {
+    font-size: 14px;
+    color: #333;
+}
+
+.info-label {
+    color: #555;            /* dark gray */
+    font-weight: 500;       /* slightly thick (NOT bold) */
+    margin-bottom: 4px;
+}
+
+.info-value {
+    color: #222;
+    margin-bottom: 14px;
+}
+
+.info-separator {
+    height: 1px;
+    background: #d0d0d0;
+    margin: 12px 0;
+}
+
+/* Link style for domain */
+.info-value.link {
+    color: #1a5fd0;         /* cPanel-ish blue */
+    cursor: pointer;
+}
+
+.info-value.link:hover {
+    text-decoration: underline;
+}
+
+/* =============================== */
+/* Statistics Box Styling          */
+/* =============================== */
+
+.stat-section {
+    margin-bottom: 12px;
+}
+
+.stat-head {
+    color: #555;
+    font-weight: 500;
+    font-size: 14px;
+    margin: 0;           /* remove all margin */
+    padding: 0; 
+}
+
+.stat-value {
+    color: #222;
+    font-size: 14px;
+    margin: 0;           /* remove extra margin */
+}
+
+.stat-separator {
+    height: 1px;
+    background: #d0d0d0;
+    margin: 6px 0;
+    padding: 0;
+}
+
+/* Blue Button */
+.stat-button {
+    background-color: #1a5fd0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 13px;
+    margin: 0;           /* remove extra margin */
+}
+
+.stat-button:hover {
+    cursor: pointer; /* no visual effect except pointer */
+}

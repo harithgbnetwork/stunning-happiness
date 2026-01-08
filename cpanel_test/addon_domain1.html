@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Domains</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="addon_dom1.css">
+
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .sidebar {
+            height: 100%;
+        }
+
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-content {
+            flex: 1;
+        }
+
+        .domain-item.document-root {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            /* space between icon and text */
+        }
+
+        .domain-item.document-root .home-icon {
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+
+</head>
+
+
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/logo%20gb.svg" alt="Logo"
+                class="sidebar-logo">
+        </div>
+
+        <div class="sidebar-item" data-icon="tools_icon">Tools</div>
+        <div class="sidebar-item" data-icon="wp_soft">
+            WordPress Manager by Softaculous
+        </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <input type="text" placeholder="Search Tools (/)">
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+
+        <!-- EMPTY CONTENT AREA -->
+        <div class="page-content">
+            <!-- Put your page content here -->
+
+            <!-- PAGE HEADER / MIDDLE PART -->
+            <div class="page-header">
+                <div class="header-container">
+                    <div class="page-title">Domains</div>
+                    <div class="page-subtitle">List Domains</div>
+                    <div class="page-description">Use this interface to manage your domains.</div>
+                    <div class="readonly-input-wrapper">
+                        <input type="text" class="page-search" placeholder="Search" readonly>
+                    </div>
+                    <!-- Action Row -->
+                    <div class="action-row">
+                        <div class="left-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" disabled>
+                                <span class="checkmark"></span>
+                                <span class="tooltip">Cannot enable this option</span>
+                            </label>
+
+                            <div class="dropdown">
+                                <button class="force-https-btn">
+                                    Enable Force HTTPS Redirect
+                                    <span class="arrow">&#9662;</span>
+                                </button>
+                                <div class="dropdown-content">
+                                    <div class="dropdown-item">Disable</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="create-domain-btn" onclick="window.location.href='addon_domain2.html'">Create a
+                            new domain</button>
+                    </div>
+
+                    <!-- Table Header -->
+                    <div class="table-header">
+                        <div class="header-row">
+                            <div class="header-item blue">Domain</div>
+                            <div class="header-item blue"><span style="padding-left: 120px;">Document Root</span></div>
+                            <div class="header-item blue"><span style="padding-left: 90px;">Redirects To</span></div>
+                            <div class="header-item blue"><span style="padding-left: 45px;">Force HTTPS Redirect</span>
+                            </div>
+                            <div class="header-item"><span style="padding-left: 90px;">Actions</span></div>
+                        </div>
+                    </div>
+                    <div id="domainRows">
+                        <div class="domain-row">
+                            <div class="domain-item domain-name">gbdomain.com</div>
+                            <div class="domain-item document-root" style="margin-left: -0px;"><img src="cpanel project logo/home-icon.svg" alt="Home" class="home-icon" />
+                                /public_html</div>
+                            <div class="domain-item redirects" style = "padding-left:31px;">Not Redirected</div>
+                            <div class="domain-item force-https">
+                                <div class="force-https-wrapper"></div>
+                                    <!--style="margin-left: 60px; display: flex; align-items: center; gap: 5px;">-->
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                    <span class="off-label">Off</span>
+                                </div>
+                            </div>
+                            <div class="domain-item actions" style="margin-left: 80px;">
+                                <button class="action-btn manage-btn">Manage</button>
+                                <button class="action-btn create-email-btn">Create Email</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+
+    </div>
+
+
+
+
+    <script src="addon_dom1.js"></script>
+</body>
+
+</html>

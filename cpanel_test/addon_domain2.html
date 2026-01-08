@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Domains</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="addon_dom2.css">
+
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            display: flex;
+            flex-direction: column;
+            height: 150vh;
+            /* full viewport height */
+            position: sticky;
+            /* stick to top while scrolling */
+            top: 0;
+        }
+
+
+
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .page-content {
+            flex: 1;
+            /* ensures page content pushes main-area to full height */
+        }
+
+
+        .path-wrapper {
+            display: flex;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .path-static {
+            width: 15%;
+            background-color: #e0e0e0;
+            /* grey background */
+            color: #000;
+            /* black text */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px 0 0 6px;
+            /* rounded left corners */
+            padding: 10px;
+        }
+
+        .path-dynamic {
+            width: 85%;
+            border: 1px solid #878787;
+            border-left: none;
+            /* remove double border */
+            border-radius: 0 6px 6px 0;
+            /* rounded right corners */
+            padding: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+    </style>
+
+</head>
+
+
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="file:///C:/Users/gbtec/project/cpanel_test/cpanel%20project%20logo/logo%20gb.svg" alt="Logo"
+                class="sidebar-logo">
+        </div>
+
+        <div class="sidebar-item" data-icon="tools_icon">Tools</div>
+        <div class="sidebar-item" data-icon="wp_soft">
+            WordPress Manager by Softaculous
+        </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <input type="text" placeholder="Search Tools (/)">
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+
+        <!-- EMPTY CONTENT AREA -->
+        <div class="page-content">
+            <!-- Put your page content here -->
+
+            <!-- PAGE HEADER / MIDDLE PART -->
+            <div class="page-header">
+                <div class="header-container">
+                    <div class="page-title">Domains</div>
+                    <div class="page-subtitle"><span class="breadcrumb-link">List Domains</span> / Create a New Domain
+                    </div>
+                    <div class="page-description">Use this interface to manage your domains.</div>
+
+
+
+                </div>
+            </div>
+
+
+            <!-- WHITE BOX CONTAINER -->
+            <div class="content-box">
+                <span style="display: block; line-height: 1;font-weight: 300;">Create a New Domain</span>
+
+                <!-- Full-width line -->
+                <div
+                    style="width: calc(100% + 40px); margin: 13px -20px; border-top: 0.1px solid rgba(0, 0, 0, 0.117);">
+                </div>
+
+                <span style="display: block; line-height: 1; margin-top: 20px;">Domain</span>
+                <span style="color: #2d2d2db7; font-size: 13px; font-weight: 300;">
+                    Enter the domain that you would like to create:
+                </span><br>
+                <input type="text" class="domain-input" placeholder="Enter domain name..." style="
+                    width: 100%; 
+                    padding: 8px 12px; 
+                    font-size: 14px; 
+                    font-weight: 300; 
+                    border: 1px solid #878787; 
+                    border-radius: 6px; 
+                    margin-top: 10px; 
+                     box-sizing: border-box;"><br><br><br>
+                <div class="domain-error" style="color: red; font-size: 12px; margin-top: 4px; display: none;">
+                    Please enter a valid domain (with proper TLD, e.g., .com, .net)
+                </div>
+
+                <span style="font-weight: 500;">Document Root (File System Location)</span><br><br><br>
+                <div style="margin-top: 10px; display: flex; align-items: center; gap: 8px;">
+
+                    <div class="checkbox-wrap">
+                        <label class="checkbox-container" style="cursor: pointer;">
+                            <input type="checkbox" disabled>
+                            <span class="checkmark"
+                                style="width: 16px; height: 16px; border: 1px solid #00000078;"></span>
+                            <span style="font-size: 14px; color: #1b1b1b; font-weight: 350;">Share document root</span>
+                        </label><br>
+
+                        <!--INFO PANEL(WHEN HOVERED)-->
+                        <div class="info-panel">Enabling will cause the newly added domain to become a subdomain, not an
+                            addon domain.</div>
+
+
+                    </div>
+
+                </div>
+
+                <div class="path-wrapper">
+                    <div class="path-static">
+                        &#8962;/public_html/
+                    </div>
+                    <input type="text" class="path-dynamic" placeholder="">
+                </div>
+
+                <span style="display: block;font-size: 13px;font-weight: 300;color: #2d2d2db7;margin-bottom: 16px;">
+                    Specify the directory where you want the files for this domain to exist:
+                </span>
+
+                <br>
+                <span style="display: block; line-height: 1; margin-top: 20px;">
+                    Subdomain
+                </span>
+
+                <span style="display: block; font-size: 13px; font-weight: 300; color: #2d2d2db7; margin-bottom: 10px;">
+                    An addon domain requires a subdomain in order to use a separate document root
+                </span>
+
+                <div class="subdomain-wrapper">
+                    <input type="text" class="subdomain-input" placeholder="">
+                    <div class="subdomain-suffix"></div>
+                </div>
+
+                <div class="button-row">
+                    <div class="button-group-left">
+                        <button class="primary-btn">Submit</button>
+                        <button class="secondary-btn">Submit and Create Another</button>
+                    </div>
+                    <a href="#" class="return-link" onclick="window.location.href='addon_domain1.html'">Return To
+                        Domains</a>
+                </div>
+
+
+            </div><!--WHITE BOX CONTAINER-->
+            <br><br>
+
+
+
+
+        </div>
+
+    </div>
+
+
+
+    <script src="addon_dom2.js"></script>
+
+</body>
+
+</html>

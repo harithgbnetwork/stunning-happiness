@@ -1,0 +1,394 @@
+:root {
+    --col-domain: 200px;
+    --col-docroot: 180px;
+    --col-redirects: 160px;
+    --col-forcehttps: 150px;
+    --col-actions: 200px;
+
+    --col-gap: 30px; /* spacing between columns */
+}
+
+/* Page Header Above Topbar */
+.page-header {
+    padding: 25px;
+    background: #f4f6f8;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Title */
+.page-title {
+    font-size: 28px;
+    font-weight: 250;
+    margin-bottom: 11px;
+    color: #222;
+}
+
+/* Subtitle */
+.page-subtitle {
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+/* Description */
+.page-description {
+    font-size: 14px;
+    color: #333;
+    font-weight: 330;
+    margin-bottom: 30px;
+}
+
+/* Search bar */
+.page-search {
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    width: 250px;
+}
+
+.page-search::placeholder {
+    color: #999;
+    font-weight: 200;
+    opacity: 1;
+}
+
+
+
+/* Action Row */
+.action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-left: 25px;
+}
+
+/* Left group */
+.left-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Checkbox */
+.checkbox-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #333;
+    cursor: not-allowed;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+}
+
+.checkbox-container .checkmark {
+    width: 18px;
+    height: 18px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 8px;
+}
+
+/* Tooltip */
+.tooltip {
+    visibility: hidden;
+    opacity: 0;
+    background-color: #222;
+    color: #fff;
+    border-radius: 4px;
+    padding: 4px 8px;
+    position: absolute;
+    top: 30px;
+    left: 0;
+    font-size: 12px;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.checkbox-container:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.force-https-btn {
+    background-color: #eee;
+    color: #333;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: not-allowed;
+}
+
+.force-https-btn .arrow {
+    font-size: 10px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 120px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    z-index: 100;
+    top: 100%;
+    left: 0;
+}
+
+/* Make all dropdown items show 'not-allowed' cursor */
+.dropdown-content .dropdown-item {
+    cursor: url('"C:\Users\gbtec\project\cpanel_test\cpanel project logo\not_allow.svg"'),not-allowed;
+}
+
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* Create Domain Button */
+.create-domain-btn {
+    background-color: #1a5fd0;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.create-domain-btn:hover {
+    background-color: #1547a1;
+}
+
+/* Table Header */
+.table-header {
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
+    margin-top: 30px;
+    padding: 10px 25px;
+    background-color: #f4f6f8;
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    padding-left: 0px; /* adjust ONLY header text position */
+}
+
+/* Header items base */
+.header-item {
+    font-size: 14px;
+    font-weight: 300;
+    color: black;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    flex-shrink: 0;
+    padding-right: var(--col-gap);
+    box-sizing: border-box;
+}
+
+/* Column widths — MUST match row columns */
+.header-item.domain {
+    width: var(--col-domain);
+    
+}
+
+.header-item.docroot {
+    width: var(--col-docroot);
+}
+
+.header-item.redirects {
+    width: var(--col-redirects);
+}
+
+.header-item.forcehttps {
+    width: var(--col-forcehttps);
+}
+
+.header-item.actions {
+    width: var(--col-actions);
+    color: #222;
+    cursor: default;
+    text-decoration: none !important;
+}
+
+/* Blue hoverable headers */
+.header-item.blue {
+    color: #1a5fd0;
+    cursor: pointer;
+}
+
+.header-item.blue:hover {
+    text-decoration: underline;
+}
+
+.header-item.actions {
+    color: #222;
+    text-decoration: none !important;
+}
+
+/* Domain Row */
+.domain-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 25px;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Domain Items */
+.domain-item {
+    font-size: 14px;
+    font-weight: 300;
+    color: #222;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: var(--col-gap);
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.domain-item.domain-name { width: var(--col-domain); }
+.domain-item.document-root { width: var(--col-docroot); }
+.domain-item.redirects { width: var(--col-redirects); }
+.domain-item.force-https {
+    width: var(--col-forcehttps);
+    display: flex;
+    align-items: center;
+}
+.domain-item.actions {
+    width: var(--col-actions);
+    display: flex;
+    gap: 10px;
+}
+
+/* Toggle */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+    margin-right: 6px;
+}
+
+.switch input {
+    opacity: 0;
+}
+
+.slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    border-radius: 20px;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #1a5fd0;
+}
+
+input:checked + .slider::before {
+    transform: translateX(20px);
+}
+
+.off-label {
+    font-size: 12px;
+    color: #555;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 4px 10px;
+    font-size: 13px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.manage-btn {
+    background-color: #eee;
+    color: #333;
+}
+
+.create-email-btn {
+    background-color: #1a5fd0;
+    color: white;
+}
+
+.create-email-btn:hover {
+    background-color: #1547a1;
+}
+
+.breadcrumb-link {
+    color: #007bff; /* blue color */
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.breadcrumb-link:hover {
+    text-decoration: underline;
+}
+
+.content-box {
+    background-color: #ffffff; /* white box */
+    border-radius: 8px;        /* rounded corners */
+    padding: 20px;             /* inner spacing */
+    margin-left: 40px;
+    margin-right: 40px;
+    margin-top: 0px;          /* spacing from breadcrumb */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* subtle shadow */
+    width: 1000px;
+
+}
